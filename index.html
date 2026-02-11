@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Valentine’s Day ❤️</title>
+
+<style>
+body {
+    margin: 0; 
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: #000;
+}
+
+/* Romantic Background */
+.background {
+    position: fixed;
+    inset: 0;
+    background:
+        linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.75)),
+        url("https://images.unsplash.com/photo-1518895949257-7621c3c786d7");
+    background-size: cover;
+    background-position: center;
+    filter: blur(4px);
+    transform: scale(1.1);
+    z-index: -1;
+}
+
+/* Name Screen */
+.start-screen {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(6px);
+    z-index: 10;
+}
+
+.start-box {
+    background: rgba(0,0,0,0.75);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+    box-shadow: 0 0 25px rgba(255,77,109,0.6);
+    color: white;
+}
+
+.start-box h2 {
+    color: #ff4d6d;
+}
+
+.start-box input {
+    width: 90%;
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    text-align: center;
+    margin: 15px 0;
+}
+
+.start-box button {
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+/* Floating hearts */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    width: 15px;
+    height: 15px;
+    background: #ff4d6d;
+    transform: rotate(45deg);
+    animation: floatUp linear forwards;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ff4d6d;
+    border-radius: 50%;
+}
+
+.heart::before { top: -8px; left: 0; }
+.heart::after { left: -8px; top: 0; }
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-100vh) rotate(45deg);
+        opacity: 0;
+    }
+}
+
+/* Valentine Card */
+.card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0,0,0,0.7);
+    padding: 30px;
+    border-radius: 20px;
+    width: 330px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 30px rgba(255,77,109,0.7);
+    display: none;
+}
+
+h1 {
+    color: #ff4d6d;
+}
+
+.name span {
+    color: #ff7eb3;
+    font-weight: bold;
+}
+
+.message {
+    margin: 20px 0;
+    color: #f1f1f1;
+}
+
+button.surprise {
+    background: #ff4d6d;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+}
+
+#surprise {
+    margin-top: 15px;
+    font-weight: bold;
+    color: #ff9aa2;
+}
+</style>
+</head>
+
+<body>
+
+<div class="background"></div>
+
+<!-- Name Screen -->
+<div class="start-screen" id="startScreen">
+    <div class="start-box">
+        <h2>Enter Your  Name 🌹</h2>
+        <input type="text" id="nameInput" placeholder="Your Name">
+        <br>
+        <button onclick="startLove()">Continue ❤️</button>
+    </div>
+</div>
+
+<!-- Music -->
+<audio id="music" loop>
+    <source src="Tu Jo Hain.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hearts -->
+<div class="hearts"></div>
+
+<!-- Card -->
+<div class="card" id="card">
+    <h1>Happy Valentine’s Day 💖</h1>
+
+    <p class="name">Dear <span id="girlName"></span></p>
+
+    <p class="message">
+        You make my days brighter and my heart happier 💕  
+        I’m really lucky to have you.
+    </p>
+
+    <p>— From <strong>Tanvir khan</strong></p>
+
+    <button class="surprise" onclick="showLove()">Click for a surprise 💝</button>
+    <p id="surprise"></p>
+</div>
+
+<script>
+function startLove() {
+    const name = document.getElementById("nameInput").value.trim();
+    if (!name) return alert("Please enter a name ❤️");
+
+    document.getElementById("girlName").innerText = name;
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("card").style.display = "block";
+    document.getElementById("music").play();
+    startHearts();
+}
+
+function showLove() {
+    document.getElementById("surprise").innerHTML =
+        "You are my favorite part of every day 💗";
+}
+
+const heartsContainer = document.querySelector('.hearts');
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.className = 'heart';
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    heartsContainer.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}
+
+function startHearts() {
+    setInterval(createHeart, 280);
+}
+</script>
+
+</body>
+</html>  
